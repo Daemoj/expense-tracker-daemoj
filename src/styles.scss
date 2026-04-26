@@ -1,1 +1,101 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+// ===== Color palette =====
+$gold:        #FFD700;
+$gold-light:  #FFE55C;
+$gold-dark:   #C9A227;
+$bg-base:     #0D0D0F;   // near-black, slightly warm
+$bg-surface:  #1A1A1E;   // cards
+$bg-elevated: #25252B;   // dialogs, dropdowns
+$text-primary: #F5F5F7;
+$text-muted:   #A0A0A8;
+$danger:       #E63946;
+$success:      #52B788;
+$border:       #2E2E36;
+
+// Expose as CSS custom properties for easy use in components
+:root {
+  --gold: #{$gold};
+  --gold-light: #{$gold-light};
+  --gold-dark: #{$gold-dark};
+  --bg-base: #{$bg-base};
+  --bg-surface: #{$bg-surface};
+  --bg-elevated: #{$bg-elevated};
+  --text-primary: #{$text-primary};
+  --text-muted: #{$text-muted};
+  --danger: #{$danger};
+  --success: #{$success};
+  --border: #{$border};
+}
+
+// ===== Angular Material M3 theme =====
+html {
+  color-scheme: dark;
+
+  @include mat.theme((
+    color: (
+      theme-type: dark,
+      primary: mat.$yellow-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  // Override Material's default surface tones with our true dark palette
+  --mat-sys-surface: #{$bg-base};
+  --mat-sys-surface-container: #{$bg-surface};
+  --mat-sys-surface-container-high: #{$bg-elevated};
+  --mat-sys-surface-container-highest: #{$bg-elevated};
+  --mat-sys-on-surface: #{$text-primary};
+  --mat-sys-on-surface-variant: #{$text-muted};
+  --mat-sys-primary: #{$gold};
+  --mat-sys-on-primary: #0D0D0F;
+  --mat-sys-outline: #{$border};
+  --mat-sys-outline-variant: #{$border};
+}
+
+// ===== Global resets =====
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: $bg-base;
+  color: $text-primary;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ===== Utility classes =====
+.surface-card {
+  background: $bg-surface;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.gold-accent { color: $gold; }
+.muted-text { color: $text-muted; }
+
+// ===== Material component tweaks =====
+.mat-mdc-raised-button.mat-primary {
+  background: $gold !important;
+  color: #0D0D0F !important;
+  font-weight: 600;
+}
+.mat-mdc-raised-button.mat-primary:hover {
+  background: $gold-light !important;
+}
+
+.mat-mdc-card {
+  background: $bg-surface !important;
+  border: 1px solid $border;
+}
+
+// Toolbar / sidenav contrast
+.mat-toolbar.mat-primary {
+  background: $bg-elevated !important;
+  color: $text-primary !important;
+  border-bottom: 1px solid $border;
+}
